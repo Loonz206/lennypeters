@@ -5,7 +5,7 @@ import ArticleCard from '@/components/article-card'
 import type { ArticleMeta } from '@/lib/articles'
 import styles from './articles.module.scss'
 
-const ITEMS_PER_PAGE = 4
+const ITEMS_PER_PAGE = 6
 
 interface ArticlesListProps {
   readonly articles: ArticleMeta[]

@@ -21,25 +21,25 @@ const makeArticles = (n: number): ArticleMeta[] =>
   }))
 
 describe('ArticlesList', () => {
-  it('shows no pagination for up to 4 articles', () => {
-    render(<ArticlesList articles={makeArticles(4)} />)
+  it('shows no pagination for up to 6 articles', () => {
+    render(<ArticlesList articles={makeArticles(6)} />)
 
-    expect(screen.getAllByTestId('article-card')).toHaveLength(4)
+    expect(screen.getAllByTestId('article-card')).toHaveLength(6)
     expect(screen.queryByLabelText('Previous page')).not.toBeInTheDocument()
     expect(screen.queryByLabelText('Next page')).not.toBeInTheDocument()
   })
 
-  it('paginates when there are more than 4 articles', () => {
-    render(<ArticlesList articles={makeArticles(5)} />)
+  it('paginates when there are more than 6 articles', () => {
+    render(<ArticlesList articles={makeArticles(7)} />)
 
-    expect(screen.getAllByTestId('article-card')).toHaveLength(4)
-    expect(screen.queryByText('Article 4')).not.toBeInTheDocument()
+    expect(screen.getAllByTestId('article-card')).toHaveLength(6)
+    expect(screen.queryByText('Article 6')).not.toBeInTheDocument()
 
     fireEvent.click(screen.getByLabelText('Next page'))
-    expect(screen.getByText('Article 4')).toBeInTheDocument()
+    expect(screen.getByText('Article 6')).toBeInTheDocument()
     expect(screen.getByLabelText('Next page')).toBeDisabled()
 
     fireEvent.click(screen.getByLabelText('Previous page'))
-    expect(screen.queryByText('Article 4')).not.toBeInTheDocument()
+    expect(screen.queryByText('Article 6')).not.toBeInTheDocument()
   })
 })
